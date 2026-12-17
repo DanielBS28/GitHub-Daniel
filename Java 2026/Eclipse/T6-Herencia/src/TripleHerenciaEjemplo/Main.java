@@ -93,6 +93,25 @@ public class Main {
 		        System.out.println("\n=== 7. FORMA SEGURA: Comprobar antes con instanceof ===");
 		        // Siempre que hagas downcasting y no sepas con certeza qué hay en memoria, usa instanceof.
 		        Abuelo[] familia = { new Abuelo(), new Padre(), new Hija(), null };
+		        
+		        /*
+		         * ¿HACE FALTA try-catch AL HACER DOWNCASTING EN ESTE BUCLE? NO.
+		         *
+		         * 1. 'instanceof' hace de escudo: Si el código entra en el 'if (miembro instanceof Hija)',
+		         *    Java garantiza dos cosas a la vez:
+		         *    - Que 'miembro' NO es null (sin riesgo de NullPointerException).
+		         *    - Que el objeto real en memoria SÍ es una Hija (sin riesgo de ClassCastException).
+		         *    Por tanto, el casting '(Hija) miembro' justo debajo es 100% seguro.
+		         *
+		         * 2. ¿Por qué usamos try-catch en el primer ejemplo?
+		         *    Porque allí hicimos un downcasting "a ciegas" (sin comprobar con instanceof)
+		         *    a propósito para provocar el fallo y evitar que el programa se detuviera.
+		         *
+		         * 3. Buena práctica: NUNCA uses try-catch para "probar suerte" con un casting como si
+		         *    fuera un 'if' (es más lento y ensucia el código). Además, ClassCastException es una
+		         *    excepción 'unchecked', así que el compilador tampoco te obliga a poner try-catch.
+		         */
+	
 
 		        for (Abuelo miembro : familia) {
 		            if (miembro instanceof Hija) {
