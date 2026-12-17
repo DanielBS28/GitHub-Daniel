@@ -56,5 +56,7 @@ public class Hija extends Padre {
          * (Aquí ni siquiera hace falta el casting, con 'this.revelarSecreto()' o 'super.revelarSecreto()' basta).
          */
         ((Abuelo) this).revelarSecreto();
+        
+        
     }
 }
